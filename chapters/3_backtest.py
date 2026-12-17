@@ -114,7 +114,12 @@ st.dataframe(seasons.rename(columns={"net_pnl": "Net P&L", "days_long": "Days lo
 
 ui.section_heading("v", "Trade log")
 log = ui.format_trades(trades, KEY)
-st.dataframe(log, hide_index=True, width="stretch", height=360)
+st.caption(f"**WSI z-score** is the Weather Stress Index the bot read on the signal day: how many standard "
+           f"deviations this season's weather was from the same days of earlier seasons (above 0 = worse weather, "
+           f"capped at ±3). The bot goes long above +{threshold:g} and short below -{threshold:g}. Frost alarms and "
+           f"harvest exits do not depend on it; blank means no WSI had been published yet.")
+st.dataframe(log, hide_index=True, width="stretch", height=360,
+             column_config={"WSI z-score": st.column_config.NumberColumn(format="%+.2f")})
 st.download_button("Download the trade log (CSV)", log.to_csv(index=False).encode(), "trades_coffee.csv", "text/csv")
 
 ui.section_heading("vi", "Risk")
