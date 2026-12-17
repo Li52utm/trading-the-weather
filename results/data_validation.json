@@ -1,0 +1,710 @@
+{
+  "as_of": "2026-12-17",
+  "run_at": "2026-12-17 23:01 UTC",
+  "overall": "WARN",
+  "commodities": {
+    "coffee": [
+      {
+        "name": "Second price source (IMF)",
+        "status": "PASS",
+        "summary": "323 months from 2000-01: monthly returns of the futures and the IMF physical price correlate at 0.960; the physical price sits at a median 1.11x the futures (a quality premium, not an error).",
+        "method": "Monthly average futures close vs FRED PCOFFOTMUSDM; returns compared, not levels.",
+        "details": [
+          {
+            "date": "2001-02",
+            "futures": -0.0482,
+            "imf": 0.0244,
+            "gap": 0.0727
+          },
+          {
+            "date": "2002-02",
+            "futures": -0.0573,
+            "imf": 0.0149,
+            "gap": 0.0722
+          },
+          {
+            "date": "2022-11",
+            "futures": -0.1882,
+            "imf": -0.1163,
+            "gap": 0.0719
+          },
+          {
+            "date": "2020-07",
+            "futures": 0.0999,
+            "imf": 0.0365,
+            "gap": 0.0634
+          },
+          {
+            "date": "2002-03",
+            "futures": 0.1437,
+            "imf": 0.0805,
+            "gap": 0.0632
+          }
+        ]
+      },
+      {
+        "name": "Trading calendar",
+        "status": "WARN",
+        "summary": "0 weekend dates; 2 full years outside 235-256 trading days; 1 gaps longer than 5 business days.",
+        "method": "Days with a traded volume; exchange holidays make 250-253 a normal year.",
+        "details": [
+          {
+            "year": 2001,
+            "trading_days": 233
+          },
+          {
+            "year": 2002,
+            "trading_days": 241
+          },
+          {
+            "year": 2003,
+            "trading_days": 238
+          },
+          {
+            "year": 2004,
+            "trading_days": 243
+          },
+          {
+            "year": 2005,
+            "trading_days": 242
+          },
+          {
+            "year": 2006,
+            "trading_days": 245
+          },
+          {
+            "year": 2007,
+            "trading_days": 248
+          },
+          {
+            "year": 2008,
+            "trading_days": 247
+          },
+          {
+            "year": 2009,
+            "trading_days": 237
+          },
+          {
+            "year": 2010,
+            "trading_days": 244
+          },
+          {
+            "year": 2011,
+            "trading_days": 241
+          },
+          {
+            "year": 2012,
+            "trading_days": 243
+          },
+          {
+            "year": 2013,
+            "trading_days": 246
+          },
+          {
+            "year": 2014,
+            "trading_days": 249
+          },
+          {
+            "year": 2015,
+            "trading_days": 249
+          },
+          {
+            "year": 2016,
+            "trading_days": 246
+          },
+          {
+            "year": 2017,
+            "trading_days": 244
+          },
+          {
+            "year": 2018,
+            "trading_days": 237
+          },
+          {
+            "year": 2019,
+            "trading_days": 237
+          },
+          {
+            "year": 2020,
+            "trading_days": 241
+          },
+          {
+            "year": 2021,
+            "trading_days": 242
+          },
+          {
+            "year": 2022,
+            "trading_days": 242
+          },
+          {
+            "year": 2023,
+            "trading_days": 242
+          },
+          {
+            "year": 2024,
+            "trading_days": 240
+          },
+          {
+            "year": 2025,
+            "trading_days": 233
+          }
+        ]
+      },
+      {
+        "name": "Daily moves above 8%",
+        "status": "WARN",
+        "summary": "31 moves above 8%: 4 reversed by at least 75% the next day (suspect), 1 on an estimated roll day.",
+        "method": "A move that is undone the next day is more likely a bad print than news.",
+        "details": [
+          {
+            "date": "2000-07-13",
+            "move": 0.1007,
+            "next_day": -0.1068,
+            "roll_day": false,
+            "suspect": true
+          },
+          {
+            "date": "2000-07-14",
+            "move": -0.1068,
+            "next_day": 0.1013,
+            "roll_day": false,
+            "suspect": true
+          },
+          {
+            "date": "2000-07-17",
+            "move": 0.1013,
+            "next_day": 0.1663,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2000-07-18",
+            "move": 0.1663,
+            "next_day": -0.1755,
+            "roll_day": false,
+            "suspect": true
+          },
+          {
+            "date": "2000-07-20",
+            "move": -0.1755,
+            "next_day": -0.0113,
+            "roll_day": true,
+            "suspect": false
+          },
+          {
+            "date": "2000-07-24",
+            "move": -0.1133,
+            "next_day": -0.0128,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2001-08-17",
+            "move": 0.1006,
+            "next_day": -0.0834,
+            "roll_day": false,
+            "suspect": true
+          },
+          {
+            "date": "2001-08-20",
+            "move": -0.0834,
+            "next_day": 0.007,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2001-11-14",
+            "move": 0.1027,
+            "next_day": -0.0265,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2002-03-11",
+            "move": 0.0869,
+            "next_day": 0.0471,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2002-10-14",
+            "move": 0.0908,
+            "next_day": 0.1042,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2002-10-15",
+            "move": 0.1042,
+            "next_day": -0.038,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2004-11-15",
+            "move": 0.1297,
+            "next_day": -0.063,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2005-08-15",
+            "move": -0.0871,
+            "next_day": 0.0078,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2008-03-17",
+            "move": -0.1109,
+            "next_day": 0.0111,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2008-07-07",
+            "move": -0.0843,
+            "next_day": -0.0096,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2010-08-24",
+            "move": -0.0842,
+            "next_day": -0.0166,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2012-12-19",
+            "move": 0.0819,
+            "next_day": -0.0135,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2014-02-03",
+            "move": 0.0824,
+            "next_day": 0.0022,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2014-02-18",
+            "move": 0.0887,
+            "next_day": 0.1179,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2014-02-19",
+            "move": 0.1179,
+            "next_day": -0.0173,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2014-03-05",
+            "move": 0.0804,
+            "next_day": -0.0296,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2021-07-22",
+            "move": 0.0956,
+            "next_day": -0.0243,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2021-07-26",
+            "move": 0.0948,
+            "next_day": -0.0295,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2021-07-30",
+            "move": -0.0902,
+            "next_day": -0.0383,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2023-09-19",
+            "move": 0.0899,
+            "next_day": -0.0571,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2025-07-14",
+            "move": 0.0876,
+            "next_day": -0.0135,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2025-09-17",
+            "move": -0.0832,
+            "next_day": -0.007,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2026-07-06",
+            "move": 0.1424,
+            "next_day": -0.0931,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2026-07-07",
+            "move": -0.0931,
+            "next_day": -0.0224,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2026-07-09",
+            "move": 0.0961,
+            "next_day": -0.0569,
+            "roll_day": false,
+            "suspect": false
+          }
+        ]
+      },
+      {
+        "name": "Contract roll days",
+        "status": "WARN",
+        "summary": "134 estimated roll days: average absolute move 2.19% vs 1.63% on other days (1.34x). The continuous series includes the calendar spread on roll days; the research reports results with those days excluded as a sensitivity check.",
+        "method": "Roll day = first trading day after each contract's estimated last trading day.",
+        "details": []
+      },
+      {
+        "name": "Weather: physical ranges and completeness",
+        "status": "PASS",
+        "summary": "49,225 region-days for 5 regions: every value in range and no gaps.",
+        "method": "Rain >= 0, Tmin <= mean <= Tmax, soil wetness in 0..1, one row per region per day.",
+        "details": [
+          {
+            "check": "negative rain",
+            "rows": 0
+          },
+          {
+            "check": "Tmin above Tmax",
+            "rows": 0
+          },
+          {
+            "check": "mean outside min..max",
+            "rows": 0
+          },
+          {
+            "check": "soil wetness outside 0..1",
+            "rows": 0
+          },
+          {
+            "check": "missing values",
+            "rows": 0
+          },
+          {
+            "check": "calendar gaps",
+            "rows": 0
+          }
+        ]
+      },
+      {
+        "name": "Weather: known historical events",
+        "status": "PASS",
+        "summary": "2 of 2 well-documented weather events show up in the data.",
+        "method": "A dry spell must rank in the driest quarter of years, a hot one in the hottest quarter.",
+        "details": [
+          {
+            "event": "July 2021 frost in the arabica belt",
+            "found": true,
+            "evidence": "lowest grid Tmin 3.0C (needs < 4.5C)"
+          },
+          {
+            "event": "Jan-Feb 2014 drought in Sul de Minas",
+            "found": true,
+            "evidence": "rain 142 mm, drier than 96% of years"
+          }
+        ]
+      },
+      {
+        "name": "USDA arabica coffee balance sheet",
+        "status": "PASS",
+        "summary": "31 crop years: arabica + robusta = total production within 2% in 31 of them (largest gap 0.00%).",
+        "method": "Internal consistency of the USDA FAS PSD table.",
+        "details": []
+      },
+      {
+        "name": "Brazilian real: FRED vs Yahoo",
+        "status": "PASS",
+        "summary": "5342 common days: 20-day returns correlate at 0.970; median level gap 0.36% (FRED is the noon New York rate, Yahoo a later quote).",
+        "method": "FRED DEXBZUS vs Yahoo BRL=X; 20-day returns so the quote-time offset does not dominate.",
+        "details": []
+      }
+    ],
+    "corn": [
+      {
+        "name": "Trading calendar",
+        "status": "WARN",
+        "summary": "0 weekend dates; 1 full years outside 235-256 trading days; 2 gaps longer than 5 business days.",
+        "method": "Days with a traded volume; exchange holidays make 250-253 a normal year.",
+        "details": [
+          {
+            "year": 2001,
+            "trading_days": 233
+          },
+          {
+            "year": 2002,
+            "trading_days": 252
+          },
+          {
+            "year": 2003,
+            "trading_days": 251
+          },
+          {
+            "year": 2004,
+            "trading_days": 253
+          },
+          {
+            "year": 2005,
+            "trading_days": 252
+          },
+          {
+            "year": 2006,
+            "trading_days": 252
+          },
+          {
+            "year": 2007,
+            "trading_days": 251
+          },
+          {
+            "year": 2008,
+            "trading_days": 253
+          },
+          {
+            "year": 2009,
+            "trading_days": 252
+          },
+          {
+            "year": 2010,
+            "trading_days": 252
+          },
+          {
+            "year": 2011,
+            "trading_days": 252
+          },
+          {
+            "year": 2012,
+            "trading_days": 250
+          },
+          {
+            "year": 2013,
+            "trading_days": 252
+          },
+          {
+            "year": 2014,
+            "trading_days": 252
+          },
+          {
+            "year": 2015,
+            "trading_days": 252
+          },
+          {
+            "year": 2016,
+            "trading_days": 250
+          },
+          {
+            "year": 2017,
+            "trading_days": 251
+          },
+          {
+            "year": 2018,
+            "trading_days": 247
+          },
+          {
+            "year": 2019,
+            "trading_days": 252
+          },
+          {
+            "year": 2020,
+            "trading_days": 253
+          },
+          {
+            "year": 2021,
+            "trading_days": 252
+          },
+          {
+            "year": 2022,
+            "trading_days": 251
+          },
+          {
+            "year": 2023,
+            "trading_days": 249
+          },
+          {
+            "year": 2024,
+            "trading_days": 252
+          },
+          {
+            "year": 2025,
+            "trading_days": 246
+          }
+        ]
+      },
+      {
+        "name": "Daily moves above 8%",
+        "status": "WARN",
+        "summary": "11 moves above 8%: 1 reversed by at least 75% the next day (suspect), 7 on an estimated roll day.",
+        "method": "A move that is undone the next day is more likely a bad print than news.",
+        "details": [
+          {
+            "date": "2006-09-15",
+            "move": 0.0807,
+            "next_day": 0.0245,
+            "roll_day": true,
+            "suspect": false
+          },
+          {
+            "date": "2008-12-05",
+            "move": -0.081,
+            "next_day": 0.0683,
+            "roll_day": false,
+            "suspect": true
+          },
+          {
+            "date": "2009-06-30",
+            "move": -0.0808,
+            "next_day": 0.0114,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2009-09-15",
+            "move": 0.1276,
+            "next_day": -0.03,
+            "roll_day": true,
+            "suspect": false
+          },
+          {
+            "date": "2010-06-30",
+            "move": 0.0862,
+            "next_day": 0.0313,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2011-06-30",
+            "move": -0.1041,
+            "next_day": 0.0185,
+            "roll_day": false,
+            "suspect": false
+          },
+          {
+            "date": "2013-05-15",
+            "move": -0.0826,
+            "next_day": -0.0143,
+            "roll_day": true,
+            "suspect": false
+          },
+          {
+            "date": "2013-07-15",
+            "move": -0.2686,
+            "next_day": 0.0166,
+            "roll_day": true,
+            "suspect": false
+          },
+          {
+            "date": "2021-07-15",
+            "move": -0.191,
+            "next_day": -0.0147,
+            "roll_day": true,
+            "suspect": false
+          },
+          {
+            "date": "2022-07-15",
+            "move": -0.1399,
+            "next_day": 0.0132,
+            "roll_day": true,
+            "suspect": false
+          },
+          {
+            "date": "2023-07-17",
+            "move": -0.1834,
+            "next_day": 0.0574,
+            "roll_day": true,
+            "suspect": false
+          }
+        ]
+      },
+      {
+        "name": "Contract roll days",
+        "status": "WARN",
+        "summary": "132 estimated roll days: average absolute move 3.48% vs 1.22% on other days (2.87x). The continuous series includes the calendar spread on roll days; the research reports results with those days excluded as a sensitivity check.",
+        "method": "Roll day = first trading day after each contract's estimated last trading day.",
+        "details": []
+      },
+      {
+        "name": "Weather: physical ranges and completeness",
+        "status": "PASS",
+        "summary": "49,225 region-days for 5 regions: every value in range and no gaps.",
+        "method": "Rain >= 0, Tmin <= mean <= Tmax, soil wetness in 0..1, one row per region per day.",
+        "details": [
+          {
+            "check": "negative rain",
+            "rows": 0
+          },
+          {
+            "check": "Tmin above Tmax",
+            "rows": 0
+          },
+          {
+            "check": "mean outside min..max",
+            "rows": 0
+          },
+          {
+            "check": "soil wetness outside 0..1",
+            "rows": 0
+          },
+          {
+            "check": "missing values",
+            "rows": 0
+          },
+          {
+            "check": "calendar gaps",
+            "rows": 0
+          }
+        ]
+      },
+      {
+        "name": "Weather: known historical events",
+        "status": "PASS",
+        "summary": "2 of 2 well-documented weather events show up in the data.",
+        "method": "A dry spell must rank in the driest quarter of years, a hot one in the hottest quarter.",
+        "details": [
+          {
+            "event": "June-July 2012 Corn Belt drought (Iowa)",
+            "found": true,
+            "evidence": "rain 101 mm, drier than 100% of years"
+          },
+          {
+            "event": "July 2012 heat (Illinois)",
+            "found": true,
+            "evidence": "mean Tmax 37.0C, hotter than 96% of years"
+          }
+        ]
+      },
+      {
+        "name": "USDA corn balance sheet",
+        "status": "PASS",
+        "summary": "31 crop years: area harvested x yield = production within 2% in 31 of them (largest gap 0.05%).",
+        "method": "Internal consistency of the USDA FAS PSD table.",
+        "details": []
+      }
+    ]
+  }
+}

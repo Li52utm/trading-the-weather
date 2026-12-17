@@ -1,0 +1,32 @@
+# Light editorial theme. The same colours live in src/ui.py (COLORS); keep them in step.
+[theme]
+base = "light"
+primaryColor = "#7A4A2A"             # coffee: sliders, toggles, focus rings
+backgroundColor = "#F7F5F0"          # paper
+secondaryBackgroundColor = "#FFFFFF" # surface
+textColor = "#1E1B18"                # ink
+borderColor = "#E3DED4"              # rule
+showWidgetBorder = true
+showSidebarBorder = true
+linkColor = "#7A4A2A"
+greenColor = "#1E8A6E"
+redColor = "#8E2C3A"
+orangeColor = "#C26B1A"
+grayColor = "#6B655E"
+baseRadius = "small"
+dataframeHeaderBackgroundColor = "#F7F5F0"
+font = "'IBM Plex Sans':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap, sans-serif"
+headingFont = "'Libre Caslon Text':https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap, serif"
+headingFontWeights = [400, 400, 400, 500, 500, 500]
+headingFontSizes = ["2.6rem", "1.65rem", "1.25rem", "1.1rem", "1rem", "0.9rem"]
+metricValueFontSize = "1.9rem"
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F7F5F0"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

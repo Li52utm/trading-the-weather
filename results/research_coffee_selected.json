@@ -1,0 +1,48 @@
+{
+  "combo_id": 34,
+  "chosen": {
+    "combo_id": 34,
+    "weights": "soil only",
+    "threshold": 0.25,
+    "mode": "hold",
+    "frost_overlay": true,
+    "train_sharpe": 0.08607282741770471,
+    "train_pnl": 177456.4422607419,
+    "train_trades": 12,
+    "train_max_dd": -0.6458511401367187,
+    "test_sharpe": 0.33287247694921657,
+    "test_pnl": 450373.73340606666,
+    "test_trades": 7,
+    "test_max_dd": -0.5158325080108642,
+    "is_default": false
+  },
+  "rank_corr": -0.056319970710059813,
+  "rank_p": 0.6584669665436872,
+  "rank_n": 64,
+  "n_settings": 64,
+  "n_positive_test": 57,
+  "min_trades": 4,
+  "placebo_runs": 500,
+  "placebo": {
+    "default_train": {
+      "real_sharpe": -0.09301675121989796,
+      "p_value": 0.6447105788423154,
+      "median_placebo": 0.042270162673341244
+    },
+    "default_test": {
+      "real_sharpe": 0.8544279061416487,
+      "p_value": 0.013972055888223553,
+      "median_placebo": 0.18827865062572868
+    },
+    "chosen_train": {
+      "real_sharpe": 0.08607282741770471,
+      "p_value": 0.5369261477045908,
+      "median_placebo": 0.11933682347958377
+    },
+    "chosen_test": {
+      "real_sharpe": 0.33287247694921657,
+      "p_value": 0.4231536926147705,
+      "median_placebo": 0.26225824089815586
+    }
+  }
+}
