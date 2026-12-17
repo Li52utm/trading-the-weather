@@ -32,7 +32,7 @@ All numbers are from data to **17 December 2026** (weather to 14 December 2026),
 - **The weather link to the harvest is loose for coffee, stronger for corn.** Season stress against USDA's arabica crop: correlation -0.13 over 17 harvests; for US corn yield it is -0.51 over 17.
 - **Corn, same rules, unchanged:** +$78.6k on 2010–2019 (Sharpe 0.13, p = 0.27) and +$58.4k on 2020–2025 (Sharpe 0.15, p = 0.63). Small and consistent, but not distinguishable from luck.
 
-Automated tests: **129** (pytest, offline), run on every push and before every data refresh is committed.
+Automated tests: **130** (pytest, offline), run on every push and before every data refresh is committed.
 <!-- AUTO:END -->
 
 ## The welcome page and nine chapters

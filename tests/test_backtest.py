@@ -190,3 +190,15 @@ def test_run_strategy_starts_flat(coffee_prices, coffee_signals):
     assert res["daily"]["contracts"].iloc[0] == 0
     assert res["daily"].index[0] >= pd.Timestamp(start)
     assert res["daily"].index[-1] <= pd.Timestamp(end)
+
+
+def test_trade_log_shows_the_wsi_that_triggered_each_trade(coffee_prices, coffee_signals):
+    import ui
+    start, end = bt.period_bounds((2010, 2019), COFFEE)
+    res = bt.run_strategy(coffee_prices, coffee_signals, COFFEE, bt.DEFAULT_STRATEGY, start, end)
+    log = ui.format_trades(res["trades"], "coffee")
+    assert "WSI at signal" in log.columns
+    weather = res["trades"]["reason"].str.startswith("WSI")
+    w = log.loc[weather.values, "WSI at signal"]
+    side = log.loc[weather.values, "Side"]
+    assert ((w > 0.5) == (side == "Long")).all() and ((w < -0.5) == (side == "Short")).all()

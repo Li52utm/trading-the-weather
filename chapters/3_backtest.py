@@ -108,18 +108,22 @@ fig = go.Figure(go.Bar(x=seasons.index.astype(str), y=seasons["net_pnl"],
 fig.update_yaxes(tickprefix="$", tickformat="~s")
 fig.update_layout(showlegend=False, hovermode="closest")
 ui.show_chart(fig, "Net P&L by crop year", 280)
-st.dataframe(seasons.rename(columns={"net_pnl": "Net P&L", "days_long": "Days long", "days_short": "Days short",
+st.dataframe(seasons.rename_axis("Crop year").rename(columns={"net_pnl": "Net P&L", "days_long": "Days long", "days_short": "Days short",
                                      "futures_move": "Coffee move", "side": "Side"})
              .style.format({"Net P&L": ui.money_cell, "Coffee move": "{:+.1%}"}), width="stretch")
 
 ui.section_heading("v", "Trade log")
 log = ui.format_trades(trades, KEY)
-st.caption(f"**WSI z-score** is the Weather Stress Index the bot read on the signal day: how many standard "
-           f"deviations this season's weather was from the same days of earlier seasons (above 0 = worse weather, "
-           f"capped at ±3). The bot goes long above +{threshold:g} and short below -{threshold:g}. Frost alarms and "
-           f"harvest exits do not depend on it; blank means no WSI had been published yet.")
-st.dataframe(log, hide_index=True, width="stretch", height=360,
-             column_config={"WSI z-score": st.column_config.NumberColumn(format="%+.2f")})
+md(f"Every trade with the reading that triggered it. **WSI at signal** is the relative Weather Stress Index "
+   f"(a z-score against earlier seasons on the same day) that the bot saw when it decided: above "
+   f"+{threshold:g} it buys, below -{threshold:g} it sells. Frost-alarm trades buy whatever the WSI says, and in "
+   f"\"hold\" mode a later month can keep the season's first call.")
+price_cols = {c: "{:.2f}" for c in log.columns if c.startswith(("Entry (", "Exit ("))}
+st.dataframe(log.style.format({"WSI at signal": "{:+.2f}", "Net P&L ($)": ui.money_cell, **price_cols}, na_rep="n/a")
+             .map(lambda v: f"color: {C['stress']}" if isinstance(v, float) and v > threshold
+                  else (f"color: {C['rain']}" if isinstance(v, float) and v < -threshold else ""),
+                  subset=["WSI at signal"]),
+             hide_index=True, width="stretch", height=360)
 st.download_button("Download the trade log (CSV)", log.to_csv(index=False).encode(), "trades_coffee.csv", "text/csv")
 
 ui.section_heading("vi", "Risk")

@@ -552,8 +552,7 @@ def format_trades(trades: pd.DataFrame, key: str) -> pd.DataFrame:
         "Exit": pd.to_datetime(trades["exit_date"]).dt.date,
         "Side": trades["direction"].map(DIRECTION_LABELS),
         "Why": trades["reason"],
-        # The relative WSI is a z-score against earlier seasons (clipped at +/-3), read on the signal day.
-        "WSI z-score": pd.to_numeric(trades["wsi_at_signal"], errors="coerce").round(2),
+        "WSI at signal": trades["wsi_at_signal"].astype(float).round(2),
         "Contracts": trades["contracts"].astype(int),
         f"Entry ({unit})": trades["entry_price"].round(2),
         f"Exit ({unit})": trades["exit_price"].round(2),
