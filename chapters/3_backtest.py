@@ -114,6 +114,8 @@ st.dataframe(seasons.rename_axis("Crop year").rename(columns={"net_pnl": "Net P&
 
 ui.section_heading("v", "Trade log")
 log = ui.format_trades(trades, KEY)
+if "WSI at signal" not in log.columns:   # defensive: a stale ui module (see app.py) must not crash the page
+    log.insert(log.columns.get_loc("Why") + 1, "WSI at signal", trades["wsi_at_signal"].astype(float).round(2).values)
 md(f"Every trade with the reading that triggered it. **WSI at signal** is the relative Weather Stress Index "
    f"(a z-score against earlier seasons on the same day) that the bot saw when it decided: above "
    f"+{threshold:g} it buys, below -{threshold:g} it sells. Frost-alarm trades buy whatever the WSI says, and in "

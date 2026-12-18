@@ -16,7 +16,38 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
+import hashlib  # noqa: E402
+import importlib  # noqa: E402
+
 import streamlit as st  # noqa: E402
+
+# Streamlit re-runs the pages after a `git pull` (Streamlit Cloud redeploys this way) but keeps
+# already-imported src/ modules in memory, so a page could call a newer function than the
+# module it gets. Reload src/ whenever its code changes. Order: dependencies first.
+SRC_MODULES = ("config", "data", "signals", "backtest", "metrics", "research", "events", "harvest", "options",
+               "trade_idea", "validation", "pipeline", "wording", "horses", "readme_block", "tearsheet", "ui")
+
+
+def _src_hash() -> str:
+    h = hashlib.sha1()
+    for p in sorted((ROOT / "src").glob("*.py")):
+        h.update(p.read_bytes())
+    return h.hexdigest()
+
+
+def _reload_if_changed() -> None:
+    current = _src_hash()
+    previous = getattr(sys, "_ttw_src_hash", None)   # survives reruns: sys lives for the whole process
+    sys._ttw_src_hash = current
+    if previous == current or (previous is None and "ui" not in sys.modules):
+        return   # unchanged, or a fresh process that has imported nothing yet
+    for name in SRC_MODULES:
+        if name in sys.modules:
+            importlib.reload(sys.modules[name])
+    st.cache_data.clear()
+
+
+_reload_if_changed()
 
 import ui  # noqa: E402
 
