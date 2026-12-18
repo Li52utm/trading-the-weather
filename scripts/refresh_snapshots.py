@@ -15,8 +15,8 @@ Steps:
     3. Validate the downloads against independent sources (src/validation.py). Any FAIL
        stops the refresh here, again before anything is written.
     4. Copy the new snapshots into results/, write results/data_validation.json and
-       docs/DATA_VALIDATION.md, re-run the research grid (src/research.py) and the event
-       study (src/events.py) on the new data, and regenerate the README auto-block.
+       docs/DATA_VALIDATION.md, re-run the research grid (src/research.py), the event
+       study (src/events.py) and the patience grid (src/horses.py) on the new data, and regenerate the README auto-block.
 """
 
 from __future__ import annotations
@@ -114,6 +114,7 @@ def main() -> None:
         validation.write_report(report)
     run(["src/research.py"])
     run(["src/events.py"])
+    run(["src/horses.py"])
     run(["scripts/update_readme.py"])
     print("Refresh complete.")
 

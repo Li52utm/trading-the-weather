@@ -7,7 +7,7 @@ A bot that reads rain, heat and soil moisture over Brazil's coffee farms and tra
 on it, tested honestly: rules fixed before the first backtest, no look-ahead, realistic costs, an
 untouched out-of-sample period, a test against luck, an event study of when the market prices the
 weather in, and the same bot run unchanged on US corn. Presented in a Streamlit dashboard with a
-playful front door and nine chapters behind it.
+playful front door, a one-page summary and ten chapters behind it.
 
 **Live demo:** [https://YOUR-APP.streamlit.app](https://YOUR-APP.streamlit.app)
 
@@ -32,17 +32,18 @@ All numbers are from data to **17 December 2026** (weather to 14 December 2026),
 - **The weather link to the harvest is loose for coffee, stronger for corn.** Season stress against USDA's arabica crop: correlation -0.13 over 17 harvests; for US corn yield it is -0.51 over 17.
 - **Corn, same rules, unchanged:** +$78.6k on 2010–2019 (Sharpe 0.13, p = 0.27) and +$58.4k on 2020–2025 (Sharpe 0.15, p = 0.63). Small and consistent, but not distinguishable from luck.
 
-Automated tests: **130** (pytest, offline), run on every push and before every data refresh is committed.
+Automated tests: **141** (pytest, offline), run on every push and before every data refresh is committed.
 <!-- AUTO:END -->
 
-## The welcome page and nine chapters
+## The welcome page, the summary and ten chapters
 
 The dashboard opens on a playful landing page; the circular **Explore the research** button leads
-into the research itself. Every chapter opens with its question and an answer generated from the
+into **At a glance**, a one-page summary of every result, and from there into the ten chapters. Every chapter opens with its question and an answer generated from the
 current data.
 
 | | Chapter | The question | What it shows |
 |---|---|---|---|
+| | **At a glance** | What's the verdict? | The scoreboard for coffee and corn, sixteen seasons in one equity curve, what we learned, and every chapter's answer on one page. |
 | <img src="docs/images/1_story.png" width="220"> | **I. The Story** | Can a weather bot make money trading coffee? | The whole case study in plain English, every number generated live. |
 | <img src="docs/images/2_weather.png" width="220"> | **II. The Weather** | Does bad weather actually shrink the harvest? | The Weather Stress Index built step by step, a map of the growing regions, a season heatmap, and the WSI against USDA's harvest numbers. |
 | <img src="docs/images/3_backtest.png" width="220"> | **III. The Backtest** | Does it make money after costs? | Every setting adjustable, the trade log with the reason for each trade, season-by-season P&L, a regression on coffee and the real, monthly returns, rolling Sharpe, VaR, cost/lag/roll sensitivity and a one-page PDF tear sheet. |
@@ -52,6 +53,7 @@ current data.
 | <img src="docs/images/7_corn.png" width="220"> | **VII. Corn** | Does the same bot work on corn? | The same rules, unchanged, on CBOT corn with Corn Belt weather: backtest, placebo, harvest link, and coffee and corn side by side. |
 | <img src="docs/images/8_trade_idea.png" width="220"> | **VIII. The Trade Idea** | Is there a trade today? | A desk-note style call from the latest close: recommendation, conviction, the ticket, historical analogues, risk/reward and a scenario grid. |
 | <img src="docs/images/9_million.png" width="220"> | **IX. The Million** | Could the weather make me a millionaire? | What $100k would have become, and how long the bot's pace would take to reach $1M. |
+| | **X. Holding Our Horses** | Does waiting for a stronger, more mature signal help? | 24 ways to be patient (a stricter WSI threshold, a later first trading month), chosen on 2010–2019 and judged on 2020–2025, with a placebo test, the hindsight trap, and sliders to try your own. |
 
 ## Methodology highlights
 
@@ -82,8 +84,8 @@ current data.
 ## Project structure
 
 ```
-app.py                      Streamlit router: the welcome page, then the nine chapters
-chapters/                   One file per page (0_welcome.py, 1_story.py ... 9_million.py)
+app.py                      Streamlit router: welcome, At a glance, then the ten chapters
+chapters/                   One file per page (0_welcome.py, 00_summary.py, 1_story.py ... 10_horses.py)
 src/
   config.py                 The two commodities (regions, calendar, contract) and every global setting
   data.py                   Snapshot reads, crop-year calendar, contract rolls, downloads for the refresh
@@ -92,6 +94,7 @@ src/
   metrics.py                Returns, trades, seasons, VaR, factor regression
   research.py               Fixed grid, train/test selection, placebo, sensitivity
   events.py                 Event study and price discovery
+  horses.py                 Patience grid: stricter thresholds and later starts, chosen on training data
   harvest.py                Weather against USDA harvest numbers
   options.py                Black-76, Greeks, simulated option strategies
   trade_idea.py             Today's trade, analogues, risk/reward, scenarios

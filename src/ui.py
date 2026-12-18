@@ -21,6 +21,7 @@ import backtest as bt
 import data
 import events as ev
 import harvest
+import horses
 import options as op
 import research
 import trade_idea as ti
@@ -188,6 +189,15 @@ def load_events(key: str = "coffee") -> dict | None:
     return _events(key, _mtimes(ev.event_paths(key)))
 
 
+@st.cache_data(show_spinner=False)
+def _horses(key: str, stamps: tuple) -> dict | None:
+    return horses.load(key)
+
+
+def load_horses(key: str = "coffee") -> dict | None:
+    return _horses(key, _mtimes(horses.paths(key)))
+
+
 def load_validation() -> dict | None:
     return validation.load_report()
 
@@ -330,7 +340,7 @@ def show_chart(fig: go.Figure, title: str | None = None, height: int = 380, capt
 # --------------------------------------------------------------------------- #
 # Chapters
 # --------------------------------------------------------------------------- #
-SERIES_TITLE = "Trading the Weather: a case study in nine parts"
+SERIES_TITLE = "Trading the Weather: a case study in ten parts"
 
 CHAPTERS = {
     "story": dict(numeral="I", title="The Story", subtitle="Blaming the weather, then trying to trade it"),
@@ -343,6 +353,8 @@ CHAPTERS = {
     "corn": dict(numeral="VII", title="Corn", subtitle="The same bot, unchanged, on a different crop"),
     "trade_idea": dict(numeral="VIII", title="The Trade Idea", subtitle="What the bot would do at today's close"),
     "million": dict(numeral="IX", title="The Million", subtitle="Could the weather make me a millionaire?"),
+    "horses": dict(numeral="X", title="Holding Our Horses",
+                   subtitle="Trade only when the signal is strong and the season has had time to speak"),
 }
 
 QUESTIONS = {
@@ -355,11 +367,19 @@ QUESTIONS = {
     "corn": "Does the same bot work on corn?",
     "trade_idea": "Is there a trade today?",
     "million": "Could the weather make me a millionaire?",
+    "horses": "Does waiting for a stronger, more mature signal help?",
 }
 
 
 def question_box(key: str) -> None:
     """The question and its answer, generated from the numbers by wording.py."""
+    ans = chapter_answer(key)
+    if ans is not None:
+        answer_box(QUESTIONS[key], *ans)
+
+
+def chapter_answer(key: str) -> tuple[str, str] | None:
+    """(short answer, reason) for a chapter's question, or None when its results are missing."""
     h = headline("coffee")
     if key == "story":
         tr, te = h["train"], h["test"]
@@ -376,7 +396,7 @@ def question_box(key: str) -> None:
     elif key == "research":
         res = load_research("coffee")
         if res is None:
-            return
+            return None
         g, sel = res["grid"], res["selected"]
         chosen = g[g["combo_id"] == sel["combo_id"]].iloc[0]
         default = g[g["is_default"]].iloc[0]
@@ -402,12 +422,22 @@ def question_box(key: str) -> None:
         t = get_trade("coffee")
         ans = wording.trade_answer(t["recommendation"], t["state"]["direction"], t["state"]["wsi"], t["conviction"],
                                    COMMODITIES["coffee"].name)
+    elif key == "horses":
+        hz = load_horses("coffee")
+        if hz is None:
+            return None
+        g, sel = hz["grid"], hz["selected"]
+        d = g[g["is_default"]].iloc[0]
+        c = g[(g["threshold"] == sel["threshold"]) & (g["wait_months"] == sel["wait_months"])].iloc[0]
+        ans = wording.horses_answer(d["train_sharpe"], d["test_sharpe"], c["train_sharpe"], c["test_sharpe"],
+                                    bool(c["is_default"]), f"threshold {sel['threshold']:g}, from {sel['first_month']}",
+                                    sel["n_settings"], sel["placebo"]["test"]["p_value"])
     elif key == "million":
         ann, years = million_pace()
         ans = wording.million_answer(ann, years, MILLION_START)
     else:
         raise ValueError(key)
-    answer_box(QUESTIONS[key], *ans)
+    return ans
 
 
 MILLION_START = 100_000.0

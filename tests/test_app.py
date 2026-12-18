@@ -10,7 +10,7 @@ PAGES = sorted(p.name for p in (ROOT / "chapters").glob("*.py"))
 
 
 def test_every_chapter_is_listed():
-    assert len(PAGES) == 10            # the welcome page and nine chapters
+    assert len(PAGES) == 12            # welcome, "At a glance" and ten chapters
 
 
 @pytest.mark.parametrize("page", PAGES)

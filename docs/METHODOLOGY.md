@@ -109,6 +109,14 @@ Coffee kept rising for weeks after frost alarms (about +10% at 90 days, net of t
 are only nine frost events since 2005, so the p-value is weak (about 0.2). The frost overlay is kept because it was
 in the rules from the start, not because of this result.
 
+### Patience does not help (chapter X)
+
+Asking for a stronger reading or waiting for the season to build was tested as a fixed grid,
+chosen on 2010–2019 only. On coffee the impatient default was already the best of 24 settings, so
+the rules are unchanged. On corn the best patient setting (±1.0 from July) beat the default on
+training, but scored worse on 2020–2025 (Sharpe 0.05 against 0.15, placebo p 0.80). The best cell
+on the test period is shown on the page as the hindsight trap, never quoted as a result.
+
 ## Design choices
 
 - **Five fixed grid points per crop.** Weighted by rough share of national output, chosen from

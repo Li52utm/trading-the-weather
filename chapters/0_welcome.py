@@ -57,7 +57,7 @@ with right:
     st.html("<div style='height:9vh'></div>")
     with st.container(key="circle"):
         if st.button("Explore the research", key="enter"):
-            st.switch_page("chapters/1_story.py")
+            st.switch_page("chapters/00_summary.py")
     names = " · ".join(c.name for c in COMMODITIES.values())
     st.html(f"<div class='subtle'>{names} futures · headline backtest {TRAIN_LABEL}<br>"
             "NASA POWER · Yahoo Finance · FRED · USDA</div>")

@@ -1,4 +1,4 @@
-"""Router for "Trading the Weather": a case study in nine parts.
+"""Router for "Trading the Weather": a case study in ten parts.
 
 Run with:  .venv\\Scripts\\streamlit run app.py   (Windows)
            .venv/bin/streamlit run app.py          (macOS / Linux)
@@ -61,11 +61,13 @@ PAGE_FILES = {
     "corn": "chapters/7_corn.py",
     "trade_idea": "chapters/8_trade_idea.py",
     "million": "chapters/9_million.py",
+    "horses": "chapters/10_horses.py",
 }
 
 st.set_page_config(page_title="Trading the Weather", page_icon="☕", layout="wide")
 
-pages = [st.Page("chapters/0_welcome.py", title="Welcome", url_path="welcome", default=True)] + [
+pages = [st.Page("chapters/0_welcome.py", title="Welcome", url_path="welcome", default=True),
+         st.Page("chapters/00_summary.py", title="At a glance", url_path="summary")] + [
     st.Page(PAGE_FILES[key], title=f"{c['numeral']}. {c['title']}", url_path=key.replace("_", "-"))
     for key, c in ui.CHAPTERS.items()
 ]

@@ -125,7 +125,8 @@ cols = st.columns(3)
 links = [("chapters/2_weather.py", "II. The Weather"), ("chapters/3_backtest.py", "III. The Backtest"),
          ("chapters/4_research.py", "IV. The Research"), ("chapters/5_catch.py", "V. The Catch"),
          ("chapters/6_options.py", "VI. The Options"), ("chapters/7_corn.py", "VII. Corn"),
-         ("chapters/8_trade_idea.py", "VIII. The Trade Idea"), ("chapters/9_million.py", "IX. The Million")]
+         ("chapters/8_trade_idea.py", "VIII. The Trade Idea"), ("chapters/9_million.py", "IX. The Million"),
+         ("chapters/10_horses.py", "X. Holding Our Horses")]
 for i, (page, label) in enumerate(links):
     cols[i % 3].page_link(page, label=label)
 

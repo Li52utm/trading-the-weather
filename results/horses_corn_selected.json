@@ -1,0 +1,20 @@
+{
+  "threshold": 1.0,
+  "wait_months": 0,
+  "first_month": "Jul",
+  "min_trades": 3,
+  "placebo_runs": 300,
+  "n_settings": 18,
+  "placebo": {
+    "train": {
+      "real_sharpe": 0.3755006584272983,
+      "p_value": 0.08637873754152824,
+      "median_placebo": -0.08594425551932866
+    },
+    "test": {
+      "real_sharpe": 0.05150243427375487,
+      "p_value": 0.8039867109634552,
+      "median_placebo": 0.1864293749842496
+    }
+  }
+}

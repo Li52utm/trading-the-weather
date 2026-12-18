@@ -202,3 +202,17 @@ def test_trade_log_shows_the_wsi_that_triggered_each_trade(coffee_prices, coffee
     w = log.loc[weather.values, "WSI at signal"]
     side = log.loc[weather.values, "Side"]
     assert ((w > 0.5) == (side == "Long")).all() and ((w < -0.5) == (side == "Short")).all()
+
+
+def test_wait_months_skips_the_first_decision_months():
+    idx = pd.bdate_range("2014-10-01", "2015-07-31")
+    px = make_prices(np.full(len(idx), 100.0), start="2014-10-01")
+    wsi = pd.Series(1.5, index=idx)
+    out = bt.make_signal(px, wsi, pd.DatetimeIndex([]), COFFEE,
+                         bt.StrategyParams(frost_overlay=False, wait_months=2))
+    assert out["signal"].loc["2014-10-15"] == 0          # October and November are skipped
+    assert out["signal"].loc["2014-11-14"] == 0
+    assert out.loc["2014-10-01", "reason"] == "waiting for the season to build"
+    assert out["signal"].loc["2014-12-15"] == 1          # December acts on the reading
+    default = bt.make_signal(px, wsi, pd.DatetimeIndex([]), COFFEE, bt.StrategyParams(frost_overlay=False))
+    assert default["signal"].loc["2014-10-15"] == 1

@@ -145,6 +145,28 @@ def corn_answer(train_pnl: float, test_pnl: float, coffee_test_pnl: float, corr:
     return head, why
 
 
+def horses_answer(default_train: float, default_test: float, chosen_train: float, chosen_test: float,
+                  chosen_is_default: bool, chosen_label: str, n_settings: int, test_p: float) -> tuple[str, str]:
+    """Sharpe ratios of the default rules and of the most profitable patience on 2010-2019."""
+    if chosen_is_default:
+        head = "No"
+        why = (f"Of {n_settings - 1} ways to be more patient, none beat the impatient default on 2010–2019 "
+               f"(Sharpe {default_train:.2f}); every stricter threshold or later start did worse. The rules stay "
+               f"as they are (2020–2025: {default_test:.2f}).")
+        return head, why
+    helped = chosen_test > default_test
+    if helped and is_significant(test_p):
+        head = "Yes"
+    elif helped:
+        head = "A little, but not beyond luck"
+    else:
+        head = "No: it looked better only in hindsight"
+    why = (f"The best patience on 2010–2019 ({chosen_label}) scored a Sharpe of {chosen_train:.2f} against "
+           f"{default_train:.2f} for the default; on the untouched 2020–2025 seasons it scored {chosen_test:.2f} "
+           f"against {default_test:.2f} ({luck_phrase(test_p)}).")
+    return head, why
+
+
 def trade_answer(rec: str, direction: int, wsi: float, conviction: str, name: str) -> tuple[str, str]:
     if rec == "No trade":
         return "No", f"The rules are flat on {name.lower()} today (WSI {wsi:+.2f})."

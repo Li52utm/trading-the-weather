@@ -69,3 +69,11 @@ def test_million_answer():
     assert w.million_answer(-0.01, math.inf, 100_000)[0] == "No"
     assert w.million_answer(0.20, 12.6, 100_000)[0] == "Possibly"
     assert w.million_answer(0.05, 47, 100_000)[0] == "In theory"
+
+
+def test_horses_answer_flips():
+    head, why = w.horses_answer(-0.09, 0.85, -0.09, 0.85, True, "threshold 0.5, from Oct", 24, 0.02)
+    assert head == "No" and "Of 23 ways" in why
+    assert w.horses_answer(0.1, 0.2, 0.4, 0.9, False, "x", 24, 0.01)[0] == "Yes"
+    assert w.horses_answer(0.1, 0.2, 0.4, 0.3, False, "x", 24, 0.40)[0] == "A little, but not beyond luck"
+    assert w.horses_answer(0.13, 0.15, 0.38, 0.05, False, "x", 24, 0.80)[0].startswith("No: it looked better")

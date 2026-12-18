@@ -39,6 +39,8 @@ class StrategyParams:
     frost_overlay: bool = True
     frost_hold: int = 40           # trading days
     always_long: bool = False      # benchmark: long every decision month, no weather
+    wait_months: int = 0           # skip this many decision months at the start of each season
+                                   # ("Holding our horses": let the season's evidence build up first)
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -75,6 +77,9 @@ def make_signal(prices: pd.DataFrame, wsi_rel: pd.Series, frost_dates: pd.Dateti
             v = wsi.get(d, np.nan)
             if params.always_long:
                 signal[d], reason[d] = 1, "always long"
+                continue
+            if spec.decision_months.index(d.month) < params.wait_months:
+                signal[d], reason[d] = 0, "waiting for the season to build"
                 continue
             if np.isnan(v):
                 signal[d], reason[d] = 0, "no signal yet"
