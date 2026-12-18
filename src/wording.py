@@ -15,7 +15,7 @@ import math
 def k(x: float) -> str:
     """-143848 -> '$143.8k' (sign handled by the sentence); 1.12e6 -> '$1.12M'."""
     x = abs(x)
-    return f"${x / 1e6:.2f}M" if x >= 1e6 else f"${x / 1e3:.1f}k"
+    return f"${x / 1e6:.2f}M" if x >= 1e6 else "$" + f"{x / 1e3:.1f}".removesuffix(".0") + "k"
 
 
 def signed_k(x: float) -> str:
@@ -45,6 +45,12 @@ def luck_phrase(p: float) -> str:
     if p < 0.10:
         return "only weakly better than luck"
     return "no better than luck"
+
+
+def number_word(n: int) -> str:
+    """Small counts in words, as in prose: 6 -> 'six'."""
+    words = "zero one two three four five six seven eight nine ten eleven twelve".split()
+    return words[n] if 0 <= n < len(words) else str(n)
 
 
 def side_word(direction: int) -> str:
@@ -96,10 +102,11 @@ def tuning_answer(train_sharpe: float, test_sharpe: float, default_test: float, 
                   n_settings: int) -> tuple[str, str]:
     helped = test_sharpe > default_test
     head = "No" if not helped else ("Somewhat" if rho < 0.3 else "Yes")
-    held = "held up" if test_sharpe > 0 else "did not hold up"
-    why = (f"The best of {n_settings} settings on training data scored {train_sharpe:.2f} and {test_sharpe:.2f} on "
-           f"the test seasons ({held}; the untuned default scored {default_test:.2f}). Training rank and test rank "
-           f"correlate at {rho:+.2f}; {n_positive} of {n_settings} settings made money on the test seasons.")
+    side = "above" if helped else "below"
+    why = (f"The best of {n_settings} settings on 2010–2019 had a Sharpe of {train_sharpe:.2f} there and "
+           f"{test_sharpe:.2f} on the test seasons, {side} the untuned default's {default_test:.2f}. Training rank "
+           f"and test rank correlate at {rho:+.2f}; {n_positive} of {n_settings} settings made money on the test "
+           "seasons.")
     return head, why
 
 
@@ -140,8 +147,8 @@ def corn_answer(train_pnl: float, test_pnl: float, coffee_test_pnl: float, corr:
     if train_p == train_p and test_p == test_p:
         luck = f" (placebo p = {train_p:.2f} and {test_p:.2f})"
     why = (f"Unchanged rules on corn {made_or_lost(train_pnl)} {k(train_pnl)} on 2010–2019 and "
-           f"{made_or_lost(test_pnl)} {k(test_pnl)} on 2020–2025{luck} (coffee: {signed_k(coffee_test_pnl)}), "
-           f"even though corn weather explains its harvest better (correlation {corr:+.2f}).")
+           f"{made_or_lost(test_pnl)} {k(test_pnl)} on 2020–2025{luck}, against {signed_k(coffee_test_pnl)} for "
+           f"coffee on 2020–2025, even though corn weather explains its harvest better (correlation {corr:+.2f}).")
     return head, why
 
 

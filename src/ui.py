@@ -237,7 +237,7 @@ def fmt_money(x: float) -> str:
         return NA
     sign = "-" if x < 0 else ""
     x = abs(x)
-    body = f"{x / 1e6:.2f}M" if x >= 1e6 else (f"{x / 1e3:.1f}k" if x >= 1e3 else f"{x:.0f}")
+    body = f"{x / 1e6:.2f}".removesuffix(".00") + "M" if x >= 1e6 else (f"{x / 1e3:.1f}".removesuffix(".0") + "k" if x >= 1e3 else f"{x:.0f}")
     return f"{sign}${body}"
 
 
@@ -505,9 +505,9 @@ def apply_theme() -> None:
 
 
 def chapter_heading(numeral: str, title: str, subtitle: str) -> None:
+    num = f'<div class="chapter-numeral">{numeral}</div>' if numeral else ""
     st.html(f'<div class="chapter-kicker">{SERIES_TITLE}</div>'
-            f'<div class="chapter"><div class="chapter-numeral">{numeral}</div>'
-            f'<div class="chapter-title">{title}</div></div>'
+            f'<div class="chapter">{num}<div class="chapter-title">{title}</div></div>'
             f'<p class="chapter-subtitle">{subtitle}</p><hr class="chapter-rule">')
     data_as_of_note()
 

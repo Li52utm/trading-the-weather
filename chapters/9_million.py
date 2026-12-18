@@ -14,7 +14,7 @@ import streamlit as st  # noqa: E402
 
 import ui  # noqa: E402
 import wording  # noqa: E402
-from config import CAPITAL, TEST_LABEL, TRAIN_LABEL  # noqa: E402
+from config import CAPITAL, TEST_LABEL, TEST_YEARS, TRAIN_LABEL  # noqa: E402
 from metrics import compound, required_return  # noqa: E402
 
 md, C = ui.md, ui.COLORS
@@ -64,11 +64,11 @@ with c2:
 ui.section_heading("iii", "The honest answer")
 yrs_txt = f"about {years_needed:.0f} years" if np.isfinite(years_needed) else "never"
 md(f"At the bot's whole-sample pace ({ui.fmt_pct(ann, sign=True)} a year), {ui.fmt_money(ui.MILLION_START)} reaches "
-   f"$1M in {yrs_txt}. But that pace is an average of a losing decade ({wording.signed_k(rows[0][2])}) and a "
-   f"winning one ({wording.signed_k(rows[1][2])}) driven by a frost and two droughts. The rules were never tuned "
+   f"$1M in {yrs_txt}. But that pace is an average of a losing decade ({wording.signed_k(rows[0][2])}) and the "
+   f"{wording.number_word(TEST_YEARS[1] - TEST_YEARS[0] + 1)} seasons since ({wording.signed_k(rows[1][2])}) driven by a frost and two droughts. The rules were never tuned "
    "to hit a million, on purpose: a strategy built backwards from a target is a strategy built to fit the past.")
-md("What the project did show: the market prices droughts before the data is public, frosts more slowly, and a "
-   "weather signal can be measured honestly with free data. That is worth more in an interview than a fitted "
-   "equity curve.")
+md("What the research does show: the market prices droughts before the data is public and frosts more slowly, "
+   "and a weather signal can be built and tested honestly from free data. Those findings hold up; a curve fitted "
+   "to reach a target would not.")
 
 ui.footer()

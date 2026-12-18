@@ -107,7 +107,7 @@ _, fit = ui.get_harvest("coffee")
 res = ui.load_research("coffee")
 lessons = [
     f"**The weather is real, but weak.** Across {fit['n']} harvests, a worse season came with a smaller arabica crop, "
-    f"but the link is loose (correlation {fit['corr']:+.2f}). Five weather stations can't see everything a farmer sees.",
+    f"but the link is loose (correlation {fit['corr']:+.2f}). Five grid points can't see everything a farmer sees.",
     f"**The market is fast.** Droughts move the price before the data is public. The edge, if any, is in the rare "
     "shock nobody saw coming, like a frost.",
     f"**One decade can tell the opposite story to the next.** {TRAIN_LABEL}: {wording.signed_k(tr['bot']['returns']['total_pnl'])}; "

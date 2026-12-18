@@ -61,6 +61,7 @@ for tab, key in zip(tabs, ("coffee", "corn")):
                            xanchor="left", font=dict(size=11, color=C["slate"]))
         fig.update_yaxes(tickprefix="$", tickformat="~s", title_text="Account value")
         ui.show_chart(fig, f"{ui.COMMODITIES[key].name}: account value, {TRAIN_LABEL[:4]}–{TEST_LABEL[-4:]}", 320)
+st.page_link("chapters/01_winning.py", label=f"The Winning Years: coffee's {TEST_LABEL} seasons, trade by trade")
 
 # --------------------------------------------------------------------------- what we learned
 ui.section_heading("iii", "What we learned")

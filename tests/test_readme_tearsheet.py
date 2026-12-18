@@ -44,7 +44,7 @@ def _facts(coffee_train=-100_000.0, corn_train=50_000.0, corn_test=60_000.0):
 def test_render_block_numbers_and_signs():
     text = render_block(_facts())
     assert "17 December 2026" in text and "**123**" in text
-    assert "coffee weather bot lost money" in text and "lost $100.0k" in text
+    assert "coffee weather bot lost money" in text and "lost $100k" in text
     assert "+6.6%" in text and "+11.0%" in text
     assert "Small and consistent" in text and "loose for coffee" in text
 

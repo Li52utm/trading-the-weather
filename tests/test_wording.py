@@ -10,7 +10,8 @@ import wording as w
 def test_money_formatting():
     assert w.k(-143848) == "$143.8k"
     assert w.k(1_120_000) == "$1.12M"
-    assert w.signed_k(-5000) == "-$5.0k" and w.signed_k(5000) == "+$5.0k"
+    assert w.signed_k(-5000) == "-$5k" and w.signed_k(5000) == "+$5k"
+    assert w.number_word(6) == "six" and w.number_word(20) == "20"
 
 
 @pytest.mark.parametrize("p,phrase", [(0.005, "far better than luck"), (0.03, "better than luck"),

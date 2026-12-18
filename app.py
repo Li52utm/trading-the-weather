@@ -67,7 +67,8 @@ PAGE_FILES = {
 st.set_page_config(page_title="Trading the Weather", page_icon="☕", layout="wide")
 
 pages = [st.Page("chapters/0_welcome.py", title="Welcome", url_path="welcome", default=True),
-         st.Page("chapters/00_summary.py", title="At a glance", url_path="summary")] + [
+         st.Page("chapters/00_summary.py", title="At a glance", url_path="summary"),
+         st.Page("chapters/01_winning.py", title="The Winning Years", url_path="winning-years")] + [
     st.Page(PAGE_FILES[key], title=f"{c['numeral']}. {c['title']}", url_path=key.replace("_", "-"))
     for key, c in ui.CHAPTERS.items()
 ]

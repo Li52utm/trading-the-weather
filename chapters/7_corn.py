@@ -74,7 +74,7 @@ fig.update_yaxes(tickprefix="$", tickformat="~s")
 fig.update_layout(showlegend=False, hovermode="closest")
 ui.show_chart(fig, "Net P&L by corn crop year", 280)
 best = both["net_pnl"].idxmax()
-md(f"The best season was {best} ({ui.fmt_money(both.at[best, 'net_pnl'])}, side: {both.at[best, 'side'].lower()}). "
+md(f"The best season was {best} ({wording.signed_k(both.at[best, 'net_pnl'])}, {both.at[best, 'side'].lower()}). "
    "Corn's weather shocks are concentrated in a few weeks of July, so a monthly bot gets only three looks a season.")
 
 ui.section_heading("v", "Corn weather explains corn better")
