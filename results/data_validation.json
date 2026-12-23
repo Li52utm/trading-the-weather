@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-21",
-  "run_at": "2026-12-22 03:27 UTC",
+  "as_of": "2026-12-22",
+  "run_at": "2026-12-23 02:45 UTC",
   "overall": "WARN",
   "commodities": {
     "coffee": [
@@ -385,7 +385,7 @@
       {
         "name": "Weather: physical ranges and completeness",
         "status": "PASS",
-        "summary": "49,245 region-days for 5 regions: every value in range and no gaps.",
+        "summary": "49,250 region-days for 5 regions: every value in range and no gaps.",
         "method": "Rain >= 0, Tmin <= mean <= Tmax, soil wetness in 0..1, one row per region per day.",
         "details": [
           {
@@ -644,14 +644,14 @@
       {
         "name": "Contract roll days",
         "status": "WARN",
-        "summary": "132 estimated roll days: average absolute move 3.48% vs 1.21% on other days (2.87x). The continuous series includes the calendar spread on roll days, so the backtest and the event study set returns on those days to zero (raw results: Chapter III, sensitivity).",
+        "summary": "132 estimated roll days: average absolute move 3.48% vs 1.22% on other days (2.87x). The continuous series includes the calendar spread on roll days, so the backtest and the event study set returns on those days to zero (raw results: Chapter III, sensitivity).",
         "method": "Roll day = first trading day after each contract's estimated last trading day.",
         "details": []
       },
       {
         "name": "Weather: physical ranges and completeness",
         "status": "PASS",
-        "summary": "49,245 region-days for 5 regions: every value in range and no gaps.",
+        "summary": "49,250 region-days for 5 regions: every value in range and no gaps.",
         "method": "Rain >= 0, Tmin <= mean <= Tmax, soil wetness in 0..1, one row per region per day.",
         "details": [
           {
