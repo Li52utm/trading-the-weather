@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-24",
-  "run_at": "2026-12-25 02:43 UTC",
+  "run_at": "2026-12-26 02:32 UTC",
   "overall": "WARN",
   "commodities": {
     "coffee": [
@@ -385,7 +385,7 @@
       {
         "name": "Weather: physical ranges and completeness",
         "status": "PASS",
-        "summary": "49,260 region-days for 5 regions: every value in range and no gaps.",
+        "summary": "49,265 region-days for 5 regions: every value in range and no gaps.",
         "method": "Rain >= 0, Tmin <= mean <= Tmax, soil wetness in 0..1, one row per region per day.",
         "details": [
           {
@@ -651,7 +651,7 @@
       {
         "name": "Weather: physical ranges and completeness",
         "status": "PASS",
-        "summary": "49,260 region-days for 5 regions: every value in range and no gaps.",
+        "summary": "49,265 region-days for 5 regions: every value in range and no gaps.",
         "method": "Rain >= 0, Tmin <= mean <= Tmax, soil wetness in 0..1, one row per region per day.",
         "details": [
           {
