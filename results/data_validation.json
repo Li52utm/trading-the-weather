@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-24",
-  "run_at": "2026-12-26 02:32 UTC",
+  "as_of": "2026-12-28",
+  "run_at": "2026-12-29 04:21 UTC",
   "overall": "WARN",
   "commodities": {
     "coffee": [
@@ -385,7 +385,7 @@
       {
         "name": "Weather: physical ranges and completeness",
         "status": "PASS",
-        "summary": "49,265 region-days for 5 regions: every value in range and no gaps.",
+        "summary": "49,280 region-days for 5 regions: every value in range and no gaps.",
         "method": "Rain >= 0, Tmin <= mean <= Tmax, soil wetness in 0..1, one row per region per day.",
         "details": [
           {
@@ -442,7 +442,7 @@
       {
         "name": "Brazilian real: FRED vs Yahoo",
         "status": "PASS",
-        "summary": "5347 common days: 20-day returns correlate at 0.970; median level gap 0.36% (FRED is the noon New York rate, Yahoo a later quote).",
+        "summary": "5351 common days: 20-day returns correlate at 0.970; median level gap 0.36% (FRED is the noon New York rate, Yahoo a later quote).",
         "method": "FRED DEXBZUS vs Yahoo BRL=X; 20-day returns so the quote-time offset does not dominate.",
         "details": []
       }
@@ -651,7 +651,7 @@
       {
         "name": "Weather: physical ranges and completeness",
         "status": "PASS",
-        "summary": "49,265 region-days for 5 regions: every value in range and no gaps.",
+        "summary": "49,280 region-days for 5 regions: every value in range and no gaps.",
         "method": "Rain >= 0, Tmin <= mean <= Tmax, soil wetness in 0..1, one row per region per day.",
         "details": [
           {
